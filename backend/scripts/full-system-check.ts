@@ -4,7 +4,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 // Load environment variables
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
-require('dotenv').config({ path: path.join(__dirname, '../../.env.local') });
+require('dotenv').config({ path: path.join(__dirname, '../../frontend/.env.local') });
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -72,7 +72,7 @@ async function runQA() {
   // --------------------------------------------------
   console.log('\n--- Step 1: Environment Variable Audit ---');
   
-  const frontendEnvPath = path.join(__dirname, '../../.env.local');
+  const frontendEnvPath = path.join(__dirname, '../../frontend/.env.local');
   const backendEnvPath = path.join(__dirname, '../.env');
 
   const requiredFrontend = ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'NEXT_PUBLIC_API_URL'];

@@ -19,7 +19,12 @@ import { APP_GUARD } from '@nestjs/core';
     ConfigModule.forRoot({
       isGlobal: true,
       load: [configuration],
-      envFilePath: ['.env', 'backend/.env', '.env.local', 'backend/.env.local'],
+      envFilePath: [
+        '.env',
+        '.env.local',
+        '../frontend/.env.local',
+        '../.env.local'
+      ],
     }),
     ThrottlerModule.forRoot([{
       name: 'default',

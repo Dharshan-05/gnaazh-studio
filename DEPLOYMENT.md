@@ -123,7 +123,7 @@ Vercel is the recommended hosting platform for Next.js applications.
 3. Link your GitHub repository.
 4. Configure the project settings:
    * **Framework Preset**: `Next.js` (auto-detected)
-   * **Root Directory**: `./` (the root of the project)
+   * **Root Directory**: `frontend` (Crucial: sets context inside frontend folder)
    * **Build Command**: `next build`
    * **Output Directory**: `.next` (default)
 5. Expand the **Environment Variables** section and insert the values from the [Frontend Environment Checklist](#1-frontend-environment-variables-vercel).

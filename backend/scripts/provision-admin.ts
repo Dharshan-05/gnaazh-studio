@@ -3,7 +3,7 @@ import * as path from 'path';
 
 // Load environment variables
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
-require('dotenv').config({ path: path.join(__dirname, '../../.env.local') });
+require('dotenv').config({ path: path.join(__dirname, '../../frontend/.env.local') });
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
