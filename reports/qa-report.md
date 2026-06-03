@@ -1,6 +1,6 @@
 # Gnaazh Studio QA Automation Audit Report
 
-**Executed At**: 3/6/2026, 10:05:43 pm  
+**Executed At**: 3/6/2026, 10:14:03 pm  
 **Total Verification Checks**: 57  
 **Passed**: 56 ✅  
 **Failed**: 0 ❌  
@@ -48,32 +48,32 @@
 | Auto-login using E2E Admin credentials | Auth | ✅ PASSED | Successfully authenticated and fetched token |
 | Admin access token availability | Auth | ✅ PASSED | Token loaded |
 | AuthGuard Rejection (No Token) | Security | ✅ PASSED | Securely rejected anonymous call with HTTP 401 |
-| Create package (POST /admin/packages) | Packages CRUD | ✅ PASSED | Id: 961f7a2f-da40-4cab-9e69-e913d77319d1 |
+| Create package (POST /admin/packages) | Packages CRUD | ✅ PASSED | Id: f091a0b1-07c8-4a43-9e89-0aeaf84bab32 |
 | Verify package is listed publicly | Packages CRUD | ✅ PASSED | - |
 | Update package price (PUT /admin/packages/:id) | Packages CRUD | ✅ PASSED | Price: 11,999 |
 | Delete package (DELETE /admin/packages/:id) | Packages CRUD | ✅ PASSED | - |
 | Verify package deletion reflects publicly | Packages CRUD | ✅ PASSED | - |
-| Submit Public Inquiry (POST /inquiries) | Inquiries CRUD | ✅ PASSED | Id: ab1affd7-4e91-461a-9136-3f6b5e0a7e1b |
+| Submit Public Inquiry (POST /inquiries) | Inquiries CRUD | ✅ PASSED | Id: f6fee343-2ac7-4f01-98b3-223081323207 |
 | Verify inquiry in admin dashboard | Inquiries CRUD | ✅ PASSED | - |
 | Update inquiry status (PUT /admin/inquiries/:id) | Inquiries CRUD | ✅ PASSED | Status: Contacted |
 | Delete inquiry (DELETE /admin/inquiries/:id) | Inquiries CRUD | ✅ PASSED | - |
-| Create Pending review (POST /admin/reviews) | Reviews CRUD | ✅ PASSED | Id: 86d2645b-2a5f-485c-a3cf-13c2c4ece6ae |
+| Create Pending review (POST /admin/reviews) | Reviews CRUD | ✅ PASSED | Id: 140a5718-a231-416a-bc5d-d22165b1ddd9 |
 | Verify Pending review is NOT listed publicly | Reviews CRUD | ✅ PASSED | - |
 | Approve review status (PUT /admin/reviews/:id) | Reviews CRUD | ✅ PASSED | - |
 | Verify Approved review shows publicly | Reviews CRUD | ✅ PASSED | - |
 | Reject review status (PUT /admin/reviews/:id) | Reviews CRUD | ✅ PASSED | - |
 | Verify Rejected review is removed publicly | Reviews CRUD | ✅ PASSED | - |
 | Delete review (DELETE /admin/reviews/:id) | Reviews CRUD | ✅ PASSED | - |
-| Create Video (POST /admin/videos) | Videos CRUD | ✅ PASSED | Id: 0234fe7f-60da-4b9e-adf7-1eb1cb38a5d8 |
+| Create Video (POST /admin/videos) | Videos CRUD | ✅ PASSED | Id: c2366946-49e1-41f0-92f4-400e9693258f |
 | Verify YouTube link parsing/auto-embed format | Videos CRUD | ✅ PASSED | https://www.youtube.com/embed/ysz5S6PUM-U |
 | Update Video details (PUT /admin/videos/:id) | Videos CRUD | ✅ PASSED | QA_TEST_VIDEO_EDIT |
 | Delete Video (DELETE /admin/videos/:id) | Videos CRUD | ✅ PASSED | - |
 | Fetch Current Settings | Settings CRUD | ✅ PASSED | - |
 | Update Settings business hours | Settings CRUD | ✅ PASSED | QA_TEST_HOURS |
 | Restore Original Settings business hours | Settings CRUD | ✅ PASSED | - |
-| Upload portfolio image (POST /admin/gallery/upload) | Gallery CRUD | ✅ PASSED | Supabase Id: 1cdd4d1c-cb0b-4415-accb-f6ca9ed6ee38 |
-| Assert Cloudinary Asset URL creation | Gallery CRUD | ✅ PASSED | https://res.cloudinary.com/drcpdxwzd/image/upload/v1780504540/gnaazh_gallery/rebt8rukxooxsrp1giae.png |
-| Assert Cloudinary Public ID extraction | Gallery CRUD | ✅ PASSED | gnaazh_gallery/rebt8rukxooxsrp1giae |
+| Upload portfolio image (POST /admin/gallery/upload) | Gallery CRUD | ✅ PASSED | Supabase Id: b06a0d93-878a-4077-9975-ead0e91fd4ad |
+| Assert Cloudinary Asset URL creation | Gallery CRUD | ✅ PASSED | https://res.cloudinary.com/drcpdxwzd/image/upload/v1780505040/gnaazh_gallery/c0t8axridjlsyg0ukd2v.png |
+| Assert Cloudinary Public ID extraction | Gallery CRUD | ✅ PASSED | gnaazh_gallery/c0t8axridjlsyg0ukd2v |
 | Delete portfolio image & Cloudinary Purge (DELETE /admin/gallery/:id) | Gallery CRUD | ✅ PASSED | - |
 
 ## 🔒 Database & Cloudinary Cleanup Confirmation
