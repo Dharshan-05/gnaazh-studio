@@ -5,7 +5,7 @@ This document maps the folder and file organization of the Gnaazh Studio full-st
 ## Directory Layout
 
 ```
-admin-dashboard-ui/
+gnaazh-studio/
   .github/               # CI/CD Workflows & Dependabot configuration
   backend/               # NestJS API Backend
     src/                 # API source code (modules, controllers, guards, filters)

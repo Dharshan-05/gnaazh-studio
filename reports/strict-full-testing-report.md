@@ -50,7 +50,7 @@ This report documents the rigorous full-stack testing audit conducted on the **G
 
 ### Bug 2: Home Page E2E Button Locator Mismatch (Resolved)
 * **Severity**: Low (Test suite blocker)
-* **File**: [tests/e2e/all-buttons-functions.spec.ts](file:///d:/PROJECT/admin-dashboard-ui/tests/e2e/all-buttons-functions.spec.ts)
+* **File**: [tests/e2e/all-buttons-functions.spec.ts](file:///d:/PROJECT/gnaazh-studio/tests/e2e/all-buttons-functions.spec.ts)
 * **Root Cause**: The locator `locator('a:has-text("Book a Session")')` was looking for a contact button that had been replaced with "Contact Us".
 * **Fix**: Updated button locator text inside E2E navigation test to `"Contact Us"`.
 

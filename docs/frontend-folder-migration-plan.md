@@ -8,7 +8,7 @@ This document maps out the blueprint for safely separating the Next.js frontend 
 The project is currently configured with the Next.js frontend residing directly in the root directory, with the NestJS backend structured inside `backend/`:
 
 ```
-admin-dashboard-ui/
+gnaazh-studio/
   app/                 # Next.js App Router
   components/          # Next.js components
   hooks/               # Next.js custom hooks
@@ -32,7 +32,7 @@ admin-dashboard-ui/
 After migration, the frontend and backend will be fully isolated in their respective folders, with the root package serving strictly as a workspace orchestrator:
 
 ```
-admin-dashboard-ui/
+gnaazh-studio/
   frontend/            # Next.js frontend folder (NEW)
   backend/             # NestJS backend folder
   docs/                # Shared project docs
