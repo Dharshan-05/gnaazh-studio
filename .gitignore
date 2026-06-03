@@ -1,0 +1,26 @@
+# Internal runtime files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
+
+# Environment variables (Crucial for preventing key leakage)
+.env
+.env.local
+.env*.local
+backend/.env
+
+# Build outputs and dependencies
+node_modules
+.next/
+backend/dist/
+dist/
+
+# OS metadata files
+.DS_Store
+Thumbs.db
+
+# Test reports temporary files
+reports/*.tmp
