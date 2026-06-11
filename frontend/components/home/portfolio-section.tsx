@@ -2,10 +2,11 @@
 
 import { motion } from "framer-motion"
 import Link from "next/link"
+import { useState, useEffect } from "react"
 import { SectionTitle } from "@/components/section-title"
 import { PortfolioCard } from "@/components/portfolio-card"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { easings } from "@/lib/animations"
 
 const portfolioItems = [
@@ -42,6 +43,41 @@ const portfolioItems = [
 ]
 
 export function PortfolioSection() {
+  const [visibleCards, setVisibleCards] = useState(3)
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 640) {
+        setVisibleCards(1)
+      } else if (window.innerWidth < 1024) {
+        setVisibleCards(2)
+      } else {
+        setVisibleCards(3)
+      }
+    }
+    handleResize()
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [])
+
+  const maxIndex = Math.max(0, portfolioItems.length - visibleCards)
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => Math.min(prev + 1, maxIndex))
+  }
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => Math.max(prev - 1, 0))
+  }
+
+  // Adjust current index if it exceeds maxIndex after resize
+  useEffect(() => {
+    if (currentIndex > maxIndex) {
+      setCurrentIndex(maxIndex)
+    }
+  }, [visibleCards, maxIndex, currentIndex])
+
   return (
     <section className="py-20 lg:py-32 bg-card">
       <div className="container mx-auto px-4 lg:px-8">
@@ -51,16 +87,68 @@ export function PortfolioSection() {
           description="Explore our collection of stunning photographs and videos that capture life's most precious moments."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {portfolioItems.map((item, index) => (
-            <PortfolioCard
-              key={item.title}
-              image={item.image}
-              title={item.title}
-              category={item.category}
-              index={index}
-            />
-          ))}
+        <div className="relative mb-12 group/slider">
+          {/* Slider Viewport */}
+          <div className="overflow-hidden -mx-3 px-3">
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{
+                transform: `translateX(-${currentIndex * (100 / visibleCards)}%)`,
+              }}
+            >
+              {portfolioItems.map((item, index) => (
+                <div
+                  key={item.title}
+                  className="w-full sm:w-1/2 lg:w-1/3 px-3 flex-shrink-0"
+                >
+                  <PortfolioCard
+                    image={item.image}
+                    title={item.title}
+                    category={item.category}
+                    index={index}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Left Arrow Button */}
+          <button
+            onClick={prevSlide}
+            disabled={currentIndex === 0}
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 rounded-full w-12 h-12 flex items-center justify-center bg-black/60 border border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground hover:scale-110 active:scale-95 transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none backdrop-blur-md shadow-lg focus:outline-none"
+            aria-label="Previous Slide"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+
+          {/* Right Arrow Button */}
+          <button
+            onClick={nextSlide}
+            disabled={currentIndex === maxIndex}
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 rounded-full w-12 h-12 flex items-center justify-center bg-black/60 border border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground hover:scale-110 active:scale-95 transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none backdrop-blur-md shadow-lg focus:outline-none"
+            aria-label="Next Slide"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+
+          {/* Indicator Dots */}
+          {maxIndex > 0 && (
+            <div className="flex justify-center gap-2 mt-8">
+              {[...Array(maxIndex + 1)].map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentIndex(i)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    currentIndex === i
+                      ? "bg-primary w-6"
+                      : "bg-primary/20 w-2 hover:bg-primary/40"
+                  }`}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         <motion.div

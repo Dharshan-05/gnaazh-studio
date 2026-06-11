@@ -110,15 +110,30 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   // Verify authentication session on client-side mount
   useEffect(() => {
+    const getCookie = (name: string) => {
+      if (typeof document === "undefined") return null;
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop()?.split(";").shift() || null;
+      return null;
+    };
+
     const checkUser = async () => {
       const { data: { session }, error } = await supabase.auth.getSession()
       if (error || !session) {
-        document.cookie = "sb-access-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax; Secure";
+        const currentCookie = getCookie("sb-access-token");
+        if (currentCookie) {
+          document.cookie = "sb-access-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax; Secure";
+        }
         setIsAuthenticated(false)
-        router.push("/admin")
+        if (pathname !== "/admin") {
+          router.push("/admin")
+        }
       } else {
-        document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${session.expires_in || 3600}; SameSite=Lax; Secure`;
-        setIsAuthenticated(false) // Trigger layout mount settings/notifications checks
+        const currentCookie = getCookie("sb-access-token");
+        if (currentCookie !== session.access_token) {
+          document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${session.expires_in || 3600}; SameSite=Lax; Secure`;
+        }
         setIsAuthenticated(true)
       }
     }
@@ -127,11 +142,19 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!session) {
-        document.cookie = "sb-access-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax; Secure";
+        const currentCookie = getCookie("sb-access-token");
+        if (currentCookie) {
+          document.cookie = "sb-access-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax; Secure";
+        }
         setIsAuthenticated(false)
-        router.push("/admin")
+        if (pathname !== "/admin") {
+          router.push("/admin")
+        }
       } else {
-        document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${session.expires_in || 3600}; SameSite=Lax; Secure`;
+        const currentCookie = getCookie("sb-access-token");
+        if (currentCookie !== session?.access_token) {
+          document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${session.expires_in || 3600}; SameSite=Lax; Secure`;
+        }
         setIsAuthenticated(true)
       }
     })
@@ -139,7 +162,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     return () => {
       subscription.unsubscribe()
     }
-  }, [router])
+  }, [router, pathname])
 
   // Sign out handler
   const handleSignOut = async () => {
