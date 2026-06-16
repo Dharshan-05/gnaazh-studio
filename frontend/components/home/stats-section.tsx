@@ -80,7 +80,7 @@ export function StatsSection() {
               variants={statVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: false, amount: 0.05 }}
               whileHover="hover"
               className="text-center relative group"
             >

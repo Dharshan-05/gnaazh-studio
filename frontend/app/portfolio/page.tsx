@@ -163,7 +163,7 @@ export default function PortfolioPage() {
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
             className="flex flex-wrap justify-center gap-3"
           >
             {categories.map((category) => (

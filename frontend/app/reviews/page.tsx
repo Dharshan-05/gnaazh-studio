@@ -179,7 +179,7 @@ export default function ReviewsPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex flex-col items-center mt-8"
           >
@@ -252,7 +252,7 @@ export default function ReviewsPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
             transition={{ duration: 0.6 }}
             className="mt-12 bg-card/60 backdrop-blur-md rounded-2xl p-8 border border-border/80 shadow-xl space-y-6"
           >
@@ -359,7 +359,7 @@ export default function ReviewsPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
             transition={{ duration: 0.8 }}
             className="bg-card rounded-2xl p-8 lg:p-12 text-center border border-border relative overflow-hidden"
           >

@@ -1,12 +1,15 @@
 import { Injectable, Logger, OnModuleInit, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js';
+import { MockDatabase, MockSupabaseClient } from './mock-supabase';
 
 @Injectable()
 export class SupabaseService implements OnModuleInit {
   private readonly logger = new Logger(SupabaseService.name);
-  private client!: SupabaseClient;
-  private adminClient?: SupabaseClient;
+  private client!: any;
+  private adminClient?: any;
+  private isMockMode = false;
+  private mockDatabase!: MockDatabase;
 
   constructor(private readonly configService: ConfigService) {}
 
@@ -15,35 +18,54 @@ export class SupabaseService implements OnModuleInit {
     const supabaseAnonKey = this.configService.get<string>('supabase.anonKey');
     const supabaseServiceKey = this.configService.get<string>('supabase.serviceRoleKey');
 
-    if (!supabaseUrl || !supabaseAnonKey) {
-      this.logger.warn('Supabase URL or Anon Key is missing in configurations.');
+    const isDummy = 
+      !supabaseUrl || 
+      supabaseUrl.includes('127.0.0.1') || 
+      supabaseUrl.includes('localhost') || 
+      supabaseUrl.includes('your_supabase_project_url_here');
+
+    if (isDummy) {
+      this.logger.warn('Using Local Mock Database (In-Memory) for Supabase client.');
+      this.isMockMode = true;
+      this.mockDatabase = new MockDatabase();
+      this.client = new MockSupabaseClient(this.mockDatabase);
+      this.adminClient = new MockSupabaseClient(this.mockDatabase);
+      return;
     }
 
-    this.client = createClient(supabaseUrl || '', supabaseAnonKey || '', {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-      },
-    });
-
-    if (supabaseServiceKey) {
-      this.adminClient = createClient(supabaseUrl || '', supabaseServiceKey, {
+    try {
+      this.client = createClient(supabaseUrl, supabaseAnonKey || '', {
         auth: {
           persistSession: false,
           autoRefreshToken: false,
         },
       });
-      this.logger.log('Admin Supabase client successfully initialized.');
-    } else {
-      this.logger.warn('Supabase service role key is missing. Admin updates will be restricted.');
+
+      if (supabaseServiceKey) {
+        this.adminClient = createClient(supabaseUrl, supabaseServiceKey, {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+          },
+        });
+        this.logger.log('Admin Supabase client successfully initialized.');
+      } else {
+        this.logger.warn('Supabase service role key is missing. Admin updates will be restricted.');
+      }
+    } catch (err: any) {
+      this.logger.warn(`Failed to initialize real Supabase client: ${err.message}. Falling back to Mock DB.`);
+      this.isMockMode = true;
+      this.mockDatabase = new MockDatabase();
+      this.client = new MockSupabaseClient(this.mockDatabase);
+      this.adminClient = new MockSupabaseClient(this.mockDatabase);
     }
   }
 
-  getClient(): SupabaseClient {
+  getClient(): any {
     return this.client;
   }
 
-  getAdminClient(): SupabaseClient {
+  getAdminClient(): any {
     if (!this.adminClient) {
       throw new InternalServerErrorException(
         'SUPABASE_SERVICE_ROLE_KEY is missing in backend environment configurations. ' +
@@ -53,3 +75,4 @@ export class SupabaseService implements OnModuleInit {
     return this.adminClient;
   }
 }
+

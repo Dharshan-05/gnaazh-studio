@@ -169,7 +169,7 @@ export default function PricingPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
             transition={{ duration: 0.8 }}
             className="bg-card rounded-2xl p-8 lg:p-12 text-center border border-border relative overflow-hidden"
           >

@@ -64,7 +64,7 @@ export function PricingCard({
       variants={cardVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: false, amount: 0.05 }}
       whileHover="hover"
       className={`relative rounded-2xl p-8 lg:p-10 overflow-hidden group ${
         featured
@@ -107,7 +107,7 @@ export function PricingCard({
           className="absolute -top-4 left-1/2 -translate-x-1/2"
           initial={{ opacity: 0, y: -10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: false, amount: 0.05 }}
           transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
         >
           <motion.span
@@ -180,7 +180,7 @@ export function PricingCard({
               variants={featureVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: false, amount: 0.05 }}
               className="flex items-start gap-3 group/item"
             >
               <motion.div

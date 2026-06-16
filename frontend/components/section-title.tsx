@@ -63,7 +63,7 @@ export function SectionTitle({
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: false, amount: 0.05 }}
       className={`max-w-3xl ${center ? "mx-auto text-center" : ""} mb-12 lg:mb-16`}
     >
       {subtitle && (

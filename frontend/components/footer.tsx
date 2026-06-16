@@ -96,7 +96,7 @@ export function Footer() {
     <motion.footer
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: false, amount: 0.05 }}
       variants={containerVariants}
       className="bg-card border-t border-border"
     >
@@ -135,7 +135,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, scale: 0 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.05 }}
+                  viewport={{ once: false, amount: 0.05 }}
                   transition={{ delay: 0.3 + index * 0.1, duration: 0.4 }}
                   whileHover={{ scale: 1.15, y: -2 }}
                   whileTap={{ scale: 0.95 }}
@@ -159,7 +159,7 @@ export function Footer() {
                   key={link.href}
                   initial={{ opacity: 0, x: -10 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
+                  viewport={{ once: false, amount: 0.05 }}
                   transition={{ delay: 0.2 + index * 0.05 }}
                 >
                   <Link
@@ -184,7 +184,7 @@ export function Footer() {
                   key={service}
                   initial={{ opacity: 0, x: -10 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
+                  viewport={{ once: false, amount: 0.05 }}
                   transition={{ delay: 0.2 + index * 0.05 }}
                 >
                   <span className="text-muted-foreground text-sm">{service}</span>
@@ -235,7 +235,7 @@ export function Footer() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: false, amount: 0.05 }}
           transition={{ delay: 0.5, duration: 0.6 }}
           className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4"
         >

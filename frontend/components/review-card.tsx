@@ -54,7 +54,7 @@ export function ReviewCard({ name, role, rating, content, image, index }: Review
       variants={cardVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: false, amount: 0.05 }}
       whileHover="hover"
       className="relative p-6 lg:p-8 rounded-xl bg-card border border-border overflow-hidden group"
     >
@@ -102,7 +102,7 @@ export function ReviewCard({ name, role, rating, content, image, index }: Review
               variants={starVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: false, amount: 0.05 }}
             >
               <motion.div
                 whileHover={{ scale: 1.2, rotate: 15 }}
@@ -132,7 +132,7 @@ export function ReviewCard({ name, role, rating, content, image, index }: Review
           className="h-px bg-border mb-5 origin-left"
           initial={{ scaleX: 0.3, opacity: 0.5 }}
           whileInView={{ scaleX: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: false, amount: 0.05 }}
           transition={{ duration: 0.8, delay: index * 0.1 + 0.3, ease: easings.elegantOut }}
         />
 
@@ -140,7 +140,7 @@ export function ReviewCard({ name, role, rating, content, image, index }: Review
         <motion.div
           initial={{ opacity: 0, x: -10 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: false, amount: 0.05 }}
           transition={{ duration: 0.5, delay: index * 0.1 + 0.4 }}
         >
           <p className="font-semibold text-foreground">{name}</p>

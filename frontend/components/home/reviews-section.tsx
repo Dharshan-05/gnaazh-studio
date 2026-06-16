@@ -156,7 +156,7 @@ export function ReviewsSection() {
                   className="min-w-[300px] sm:min-w-[350px]"
                   initial={{ opacity: 0, x: 50 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
+                  viewport={{ once: false, amount: 0.05 }}
                   transition={{ delay: index * 0.15, duration: 0.6, ease: easings.elegantOut }}
                 >
                   <ReviewCard
@@ -236,7 +236,7 @@ export function ReviewsSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: false, amount: 0.05 }}
           transition={{ delay: 0.4, duration: 0.6, ease: easings.gentle }}
           className="text-center mt-8 lg:mt-0"
         >

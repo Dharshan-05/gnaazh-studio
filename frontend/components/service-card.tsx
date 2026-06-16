@@ -36,7 +36,7 @@ export function ServiceCard({ icon: Icon, title, description, index }: ServiceCa
       variants={cardVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: false, amount: 0.05 }}
       whileHover="hover"
       className="group relative p-6 lg:p-8 rounded-xl bg-card border border-border overflow-hidden"
     >

@@ -115,7 +115,7 @@ function ContactForm() {
       variants={staggerContainer}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: false, amount: 0.05 }}
       className="bg-card rounded-2xl p-8 lg:p-10 border border-border"
     >
       <motion.h3
@@ -351,7 +351,7 @@ export default function ContactPage() {
                 variants={staggerContainer}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 className="grid grid-cols-1 sm:grid-cols-2 gap-6"
               >
                 {dynamicContactInfo.map((info) => (
@@ -384,7 +384,7 @@ export default function ContactPage() {
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ duration: 0.8, ease: easings.elegantOut }}
                 className="relative h-64 rounded-xl overflow-hidden border border-border"
               >

@@ -25,7 +25,7 @@ export function AboutSection() {
             variants={slideInLeft}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
             className="relative"
           >
             <motion.div
@@ -35,7 +35,7 @@ export function AboutSection() {
               <motion.div
                 initial={{ scale: 1.2, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ duration: 1.2, ease: easings.elegantOut }}
                 className="absolute inset-0"
               >
@@ -59,7 +59,7 @@ export function AboutSection() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ duration: 1, delay: 0.3, ease: easings.elegantOut }}
                 className="w-full h-full border-2 border-primary/30 rounded-2xl"
               />
@@ -69,14 +69,14 @@ export function AboutSection() {
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: false, amount: 0.05 }}
               transition={{ delay: 0.5 }}
               className="absolute -top-4 -left-4 w-8 h-8 border-l-2 border-t-2 border-primary"
             />
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: false, amount: 0.05 }}
               transition={{ delay: 0.6 }}
               className="absolute -bottom-4 -right-4 w-8 h-8 border-r-2 border-b-2 border-primary"
             />
@@ -87,7 +87,7 @@ export function AboutSection() {
             variants={slideInRight}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
           >
             <SectionTitle
               subtitle="About Us"
@@ -98,14 +98,14 @@ export function AboutSection() {
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: false, amount: 0.05 }}
               transition={{ delay: 0.3, duration: 0.8 }}
               className="space-y-6 text-muted-foreground"
             >
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ delay: 0.4, duration: 0.6, ease: easings.gentle }}
                 className="text-lg leading-relaxed"
               >
@@ -118,7 +118,7 @@ export function AboutSection() {
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ delay: 0.5, duration: 0.6, ease: easings.gentle }}
                 className="leading-relaxed"
               >
@@ -130,7 +130,7 @@ export function AboutSection() {
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ delay: 0.6, duration: 0.6, ease: easings.gentle }}
                 className="leading-relaxed"
               >
@@ -144,7 +144,7 @@ export function AboutSection() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
+              viewport={{ once: false, amount: 0.05 }}
               transition={{ delay: 0.7, duration: 0.8, ease: easings.elegantOut }}
               className="mt-8 pt-8 border-t border-border relative"
             >
@@ -152,7 +152,7 @@ export function AboutSection() {
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ delay: 0.8, duration: 1, ease: easings.elegantOut }}
                 className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-primary/50 via-primary to-primary/50 origin-left"
               />
@@ -160,7 +160,7 @@ export function AboutSection() {
               <motion.p
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ delay: 0.9, duration: 0.6 }}
                 className="font-serif text-xl text-foreground italic"
               >
@@ -169,7 +169,7 @@ export function AboutSection() {
               <motion.p
                 initial={{ opacity: 0, x: -10 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: false, amount: 0.05 }}
                 transition={{ delay: 1, duration: 0.5 }}
                 className="text-primary font-medium mt-2"
               >

@@ -58,7 +58,7 @@ export function CTASection() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
+          viewport={{ once: false, amount: 0.05 }}
           className="max-w-3xl mx-auto text-center"
         >
           {/* Subtitle */}
@@ -74,7 +74,7 @@ export function CTASection() {
             variants={wordRevealContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
             className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-semibold text-foreground mb-8 leading-tight"
           >
             {titleWords.map((word) => (
@@ -165,7 +165,7 @@ export function CTASection() {
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: false, amount: 0.05 }}
             transition={{ delay: 0.8, duration: 1, ease: easings.elegantOut }}
             className="mt-16 h-px w-48 mx-auto bg-gradient-to-r from-transparent via-primary/50 to-transparent"
           />
@@ -176,14 +176,14 @@ export function CTASection() {
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.05 }}
+        viewport={{ once: false, amount: 0.05 }}
         transition={{ delay: 0.5 }}
         className="absolute bottom-8 left-8 w-16 h-16 border-l-2 border-b-2 border-primary/20"
       />
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.05 }}
+        viewport={{ once: false, amount: 0.05 }}
         transition={{ delay: 0.6 }}
         className="absolute bottom-8 right-8 w-16 h-16 border-r-2 border-b-2 border-primary/20"
       />
