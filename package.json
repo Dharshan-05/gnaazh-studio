@@ -15,6 +15,6 @@
     "qa:full": "node scripts/run-full-qa.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.60.0"
+    "@playwright/test": "^1.61.1"
   }
 }
